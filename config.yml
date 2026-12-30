@@ -1,0 +1,11 @@
+# Einstellungen für fdroidserver. Schlüssel und Passwort kommen als Secrets, nie ins Projekt.
+repo_url: https://einfachruwen.github.io/apps/fdroid/repo
+repo_name: Ruwens Apps
+repo_description: Meine eigenen Android-Apps. Neue erscheinen hier von selbst.
+repo_icon: icon.png
+archive_older: 0
+keystore: store.p12
+repo_keyalias: apps
+keydname: CN=Ruwens Apps
+keystorepass: {env: STORE_PASSWORT}
+keypass: {env: STORE_PASSWORT}

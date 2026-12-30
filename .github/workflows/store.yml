@@ -1,0 +1,40 @@
+name: Sammlung
+on:
+  schedule: [{cron: '23 */2 * * *'}]
+  workflow_dispatch:
+  release: {types: [published]}
+  push: {branches: [main]}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency: {group: sammlung, cancel-in-progress: false}
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: {name: github-pages, url: '${{ steps.pages.outputs.page_url }}'}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install --quiet fdroidserver==2.4.6
+      - name: Sammeln, signieren, Seite bauen
+        env:
+          STORE_SCHLUESSEL: ${{ secrets.STORE_SCHLUESSEL }}
+          STORE_PASSWORT: ${{ secrets.STORE_PASSWORT }}
+        run: |
+          umask 077
+          printf %s "$STORE_SCHLUESSEL" | base64 -d > store.p12
+          umask 022
+          ./bauen.sh
+          rm -f store.p12 bau/fdroid/store.p12
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: seite, retention-days: 1}
+      - id: pages
+        uses: actions/deploy-pages@v4
+      # GitHub schaltet Zeitpläne nach 60 Tagen ohne Änderung ab. Das hier hält ihn wach.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/store.yml/enable"

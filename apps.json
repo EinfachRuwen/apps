@@ -1,0 +1,14 @@
+{
+  "konto": "EinfachRuwen",
+  "name": "Ruwens Apps",
+  "adresse": "https://einfachruwen.github.io/apps",
+  "ausgeschlossen": ["MalwareDatabase", "privacyguides.org"],
+  "iosQuellen": ["https://einfachruwen.github.io/ausgeblendet/ios/quelle.json"],
+  "android": {
+    "app.kiepe.mobile": { "Name": "Kiepe", "Summary": "Einkaufszettel, Rezepte und Essensplan", "License": "MIT", "SourceCode": "https://github.com/EinfachRuwen/kiepe", "Categories": ["Alltag"] },
+    "com.example.ava": { "Name": "Ava", "Summary": "Sprachassistent für Home Assistant", "License": "Apache-2.0", "SourceCode": "https://github.com/EinfachRuwen/Ava", "Categories": ["Zuhause"] },
+    "dev.byzero.counter": { "Name": "Counter", "Summary": "Zähler mit Klappziffern", "License": "MIT", "SourceCode": "https://github.com/EinfachRuwen/Counter", "Categories": ["Alltag"] },
+    "cc.fcrw.tresorfeed": { "Name": "Tresorfeed", "Summary": "Fotos und Videos aus Cryptomator-Tresoren", "Categories": ["Medien"] },
+    "app.wlanwaechter": { "Name": "WLAN-Wächter", "Summary": "Startet das WLAN neu, wenn die Verbindung hängt", "Categories": ["Zuhause"] }
+  }
+}

@@ -9,9 +9,17 @@ permissions:
   pages: write
   id-token: write
   actions: write
-concurrency: {group: sammlung, cancel-in-progress: false}
+concurrency: {group: 'sammlung-${{ github.event_name == ''release'' }}', cancel-in-progress: false}
 jobs:
+  # Ein Release läuft auf seinem Tag, und von dort darf niemand die Seite veröffentlichen
+  weiterreichen:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run store.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: {GH_TOKEN: '${{ github.token }}'}
   bauen:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: {name: github-pages, url: '${{ steps.pages.outputs.page_url }}'}
